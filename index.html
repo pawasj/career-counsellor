@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PathFinder — Career Compass for Indian Students</title>
+  <meta name="description" content="Discover your perfect career path after Class 12. Personalised recommendations for Indian and international colleges, powered by smart assessment.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Animated background blobs -->
+<div class="bg-canvas">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<!-- Section transition overlay -->
+<div class="section-transition" id="section-transition">
+  <div class="section-transition-emoji">🧠</div>
+  <div class="section-transition-text">Next Section</div>
+</div>
+
+<div id="app">
+
+  <!-- ══════════════════════════════════════════════════════
+       WELCOME SCREEN
+  ═══════════════════════════════════════════════════════ -->
+  <section id="welcome-screen" class="screen">
+    <div class="welcome-badge">✦ Designed for Class 10+2 Students</div>
+    <h1>Find Your<br><span class="gradient-text">Perfect Career Path</span></h1>
+    <p class="welcome-tagline">
+      A 16-question journey that reads between the lines — your personality,
+      logic, and interests — to surface the one or two careers truly built for you.
+      India + Global options included.
+    </p>
+
+    <div class="welcome-features">
+      <span class="feature-pill">🎯 Psycho-analytical</span>
+      <span class="feature-pill">🧩 IQ-tested</span>
+      <span class="feature-pill">❤️ Interest-mapped</span>
+      <span class="feature-pill">🇮🇳 India's top colleges</span>
+      <span class="feature-pill">🌍 Global options</span>
+      <span class="feature-pill">⭐ Sentiment data</span>
+    </div>
+
+    <button class="btn btn-primary" id="btn-begin" style="font-size:1.1rem;padding:1rem 2.5rem;margin-top:0.5rem">
+      Begin My Assessment →
+    </button>
+
+    <div class="welcome-stats">
+      <div class="stat-item"><div class="stat-num">16</div><div class="stat-label">Questions</div></div>
+      <div class="stat-item"><div class="stat-num">~10</div><div class="stat-label">Minutes</div></div>
+      <div class="stat-item"><div class="stat-num">1–2</div><div class="stat-label">Sharp Results</div></div>
+      <div class="stat-item"><div class="stat-num">40+</div><div class="stat-label">Colleges</div></div>
+      <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Countries</div></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ONBOARDING SCREEN
+  ═══════════════════════════════════════════════════════ -->
+  <section id="onboarding-screen" class="screen">
+    <div class="glass onboarding-card">
+      <h2>Quick intro<br><span class="gradient-text">before we begin</span></h2>
+      <p>Just a few things so your results are actually personalised.</p>
+
+      <div class="form-group">
+        <label for="input-name">Your first name</label>
+        <input type="text" id="input-name" placeholder="e.g. Aanya, Arjun, Priya…" maxlength="40" autocomplete="given-name">
+      </div>
+
+      <div class="form-group">
+        <label for="input-grade">You're currently in *</label>
+        <select id="input-grade">
+          <option value="" disabled selected>Select your class / grade</option>
+          <option value="10">Class 10</option>
+          <option value="11">Class 11</option>
+          <option value="12">Class 12 (appearing this year)</option>
+          <option value="12p">Class 12 (just completed)</option>
+          <option value="gap">Gap year</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="input-stream">Your stream (if decided)</label>
+        <select id="input-stream">
+          <option value="" selected>Not decided yet / all streams</option>
+          <option value="sci_pcm">Science — PCM (Physics, Chemistry, Maths)</option>
+          <option value="sci_pcb">Science — PCB (Physics, Chemistry, Biology)</option>
+          <option value="sci_pcmb">Science — PCMB (all four)</option>
+          <option value="commerce">Commerce (with or without Maths)</option>
+          <option value="arts">Arts / Humanities</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" id="btn-start-quiz" style="width:100%;justify-content:center;margin-top:0.5rem">
+        Let's Go 🚀
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       QUIZ SCREEN
+  ═══════════════════════════════════════════════════════ -->
+  <section id="quiz-screen" class="screen">
+    <div class="progress-header">
+      <div class="progress-meta">
+        <span class="progress-section">Section 1: Quick Picks</span>
+        <span class="progress-count">1 / 16</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" style="width:6%"></div>
+      </div>
+    </div>
+    <div class="quiz-container" id="question-container"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════════════════════ -->
+  <section id="loading-screen" class="screen">
+    <div class="loading-orb">🔮</div>
+    <h2>Analysing your<br><span class="gradient-text">unique blueprint</span></h2>
+    <ul class="loading-steps">
+      <li class="loading-step"><span class="step-icon">⏳</span> Reading your personality type…</li>
+      <li class="loading-step"><span class="step-icon">⏳</span> Evaluating cognitive patterns…</li>
+      <li class="loading-step"><span class="step-icon">⏳</span> Mapping interests to careers…</li>
+      <li class="loading-step"><span class="step-icon">⏳</span> Matching with India's top colleges…</li>
+      <li class="loading-step"><span class="step-icon">⏳</span> Finding international options…</li>
+      <li class="loading-step"><span class="step-icon">⏳</span> Pulling sentiment &amp; reviews…</li>
+    </ul>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       REVEAL SCREEN
+  ═══════════════════════════════════════════════════════ -->
+  <section id="reveal-screen" class="screen">
+    <div class="glass reveal-card">
+      <p style="color:var(--text3);font-size:0.85rem;margin-bottom:0.5rem">
+        You are<span id="reveal-name"></span>…
+      </p>
+      <div class="archetype-emoji" id="archetype-emoji">🏗️</div>
+      <div class="archetype-name gradient-text" id="archetype-name">The Architect</div>
+      <p class="archetype-tagline" id="archetype-tagline">You see solutions where others see obstacles.</p>
+      <div class="dim-bars" id="dim-bars"></div>
+      <button class="btn btn-primary" id="btn-see-results"
+        style="width:100%;justify-content:center;margin-top:0.5rem">
+        Show Me My Career Blueprint →
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       RESULTS SCREEN
+  ═══════════════════════════════════════════════════════ -->
+  <section id="results-screen" class="screen" style="align-items:stretch;justify-content:flex-start;">
+    <div class="results-inner" id="results-inner"></div>
+  </section>
+
+</div>
+
+<script src="js/data.js?v=3"></script>
+<script src="js/scoring.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>
